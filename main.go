@@ -1,6 +1,10 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+
+	tea "github.com/charmbracelet/bubbletea"
+)
 
 func main() {
 	clargs := CLI{dbg: false, idict: make([]string, 0)}
@@ -12,6 +16,15 @@ func main() {
 	if clargs.dbg {
 		fmt.Println(vocab)
 	}
-	trie := build_Trie(vocab)
+	trie := NewTrie()
+	trie.insert_all(vocab)
+
+	p := tea.NewProgram(
+		NewModel(trie),
+	)
+
+	if _, err := p.Run(); err != nil {
+		panic(err)
+	}
 
 }
